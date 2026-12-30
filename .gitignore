@@ -1,0 +1,19 @@
+# The app's own data: contains names of files and folders on your PC. Never publish it.
+/config/
+/data/
+/logs/
+/self-test-error.txt
+
+# Made by tests and builds
+/tests/_tmp_*/
+__pycache__/
+*.py[cod]
+/build/
+/dist/
+*.zip
+*.exe
+
+# Made by editors
+.vscode/
+.idea/
+/.github/modernize/
