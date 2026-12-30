@@ -57,7 +57,7 @@ class FileCase(TempCase):
         def stat(path, *args, **kwargs):
             info = real(path, *args, **kwargs)
             if str(path).endswith("\\to") and not kwargs:
-                return mock.Mock(st_dev=-1)
+                return mock.Mock(st_dev=-1, st_mode=info.st_mode)
             return info
         patcher = mock.patch.object(fm.os, "stat", stat)
         patcher.start()
