@@ -30,7 +30,18 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
-      - run: python -B -m unittest -v
+      - name: Run the tests
+        shell: pwsh
+        run: |
+          python -B -m unittest -v 2>&1 | ForEach-Object { "$_" } | Tee-Object -Variable lines
+          if ($LASTEXITCODE) {
+            # Show the reasons on the summary page, which can be read without signing in.
+            $text = $lines -join "`n"
+            foreach ($part in ($text -split "={70}\s*" | Select-Object -Skip 1 -First 8)) {
+              "::error::" + $part.Substring(0, [Math]::Min(3000, $part.Length)).Replace("%", "%25").Replace("`r", "").Replace("`n", "%0A")
+            }
+            exit 1
+          }
 
   build:
     needs: test
